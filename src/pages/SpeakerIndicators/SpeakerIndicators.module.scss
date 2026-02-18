@@ -1,0 +1,518 @@
+.page {
+  background: var(--bg-primary);
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+}
+
+.currentVariant {
+  max-width: 400px;
+  margin: 0 auto 60px;
+  text-align: center;
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 20px;
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 32px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 20px;
+  }
+}
+
+.tileWrapper {
+  display: flex;
+  justify-content: center;
+}
+
+// ═══════════════════════════════════════════════════════
+// БАЗОВАЯ ПЛИТКА
+// ═══════════════════════════════════════════════════════
+
+.videoTile {
+  width: 100%;
+  max-width: 280px;
+  aspect-ratio: 16 / 9;
+  border-radius: 6px;
+  overflow: hidden;
+  position: relative;
+  background: #7c7c7c;
+}
+
+.videoImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.participantName {
+  position: absolute;
+  bottom: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  white-space: nowrap;
+}
+
+.nameText {
+  font-size: 12px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 2px rgba(0, 0, 0, 0.3);
+}
+
+// ═══════════════════════════════════════════════════════
+// ТЕКУЩИЙ ВАРИАНТ
+// ═══════════════════════════════════════════════════════
+
+.activeSpeaker {
+  border: 3px solid #40b259;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 1: ПУЛЬСИРУЮЩАЯ РАМКА
+// ═══════════════════════════════════════════════════════
+
+@keyframes pulseBorder {
+  0%, 100% {
+    border-color: #40b259;
+    box-shadow: 0 0 0 0 rgba(64, 178, 89, 0.7);
+  }
+  50% {
+    border-color: #52c16a;
+    box-shadow: 0 0 0 6px rgba(64, 178, 89, 0);
+  }
+}
+
+.variant1 {
+  border: 3px solid #40b259;
+  animation: pulseBorder 1.5s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 2: ВОЛНЫ ПО УГЛАМ
+// ═══════════════════════════════════════════════════════
+
+.variant2 {
+  border: 2px solid rgba(64, 178, 89, 0.3);
+}
+
+.corner {
+  position: absolute;
+  width: 20px;
+  height: 20px;
+  border: 3px solid #40b259;
+  opacity: 0;
+  animation: cornerPulse 2s ease-in-out infinite;
+
+  &:nth-child(1) {
+    top: -2px;
+    left: -2px;
+    border-right: none;
+    border-bottom: none;
+    border-radius: 8px 0 0 0;
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    top: -2px;
+    right: -2px;
+    border-left: none;
+    border-bottom: none;
+    border-radius: 0 8px 0 0;
+    animation-delay: 0.5s;
+  }
+
+  &:nth-child(3) {
+    bottom: -2px;
+    right: -2px;
+    border-left: none;
+    border-top: none;
+    border-radius: 0 0 8px 0;
+    animation-delay: 1s;
+  }
+
+  &:nth-child(4) {
+    bottom: -2px;
+    left: -2px;
+    border-right: none;
+    border-top: none;
+    border-radius: 0 0 0 8px;
+    animation-delay: 1.5s;
+  }
+}
+
+@keyframes cornerPulse {
+  0%, 100% {
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  25%, 75% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 3: ЭКВАЛАЙЗЕР СВЕРХУ
+// ═══════════════════════════════════════════════════════
+
+.variant3 {
+  border: 2px solid rgba(64, 178, 89, 0.3);
+}
+
+.topEqualizer {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+  z-index: 10;
+}
+
+@keyframes eqBarAnim {
+  0%, 100% {
+    height: 4px;
+  }
+  50% {
+    height: var(--height);
+  }
+}
+
+.eqBar {
+  width: 3px;
+  background: linear-gradient(to top, #40b259, #52c16a);
+  border-radius: 2px;
+  animation: eqBarAnim 0.8s ease-in-out infinite;
+
+  &:nth-child(1) {
+    --height: 12px;
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    --height: 18px;
+    animation-delay: 0.1s;
+  }
+
+  &:nth-child(3) {
+    --height: 20px;
+    animation-delay: 0.2s;
+  }
+
+  &:nth-child(4) {
+    --height: 18px;
+    animation-delay: 0.3s;
+  }
+
+  &:nth-child(5) {
+    --height: 12px;
+    animation-delay: 0.4s;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 4: СВЕЧЕНИЕ + ИКОНКА
+// ═══════════════════════════════════════════════════════
+
+@keyframes glowBorder {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(64, 178, 89, 0.5);
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(64, 178, 89, 0.8);
+  }
+}
+
+.variant4 {
+  border: 2px solid #40b259;
+  animation: glowBorder 2s ease-in-out infinite;
+}
+
+.micBadge {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 32px;
+  height: 32px;
+  background: rgba(64, 178, 89, 0.9);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  z-index: 10;
+  animation: badgePulse 1.5s ease-in-out infinite;
+}
+
+@keyframes badgePulse {
+  0%, 100% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.1);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 5: БЕГУЩИЕ ТОЧКИ
+// ═══════════════════════════════════════════════════════
+
+.variant5 {
+  border: 2px solid rgba(64, 178, 89, 0.2);
+}
+
+.runningDots {
+  position: absolute;
+  inset: 0;
+}
+
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #40b259;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes dotRun1 {
+  0% {
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+  25% {
+    top: 0;
+    left: 100%;
+    opacity: 1;
+  }
+  50% {
+    top: 100%;
+    left: 100%;
+    opacity: 1;
+  }
+  75% {
+    top: 100%;
+    left: 0;
+    opacity: 1;
+  }
+  100% {
+    top: 0;
+    left: 0;
+    opacity: 0;
+  }
+}
+
+.dot:nth-child(1) {
+  animation: dotRun1 2s linear infinite;
+}
+
+.dot:nth-child(2) {
+  animation: dotRun1 2s linear 0.5s infinite;
+}
+
+.dot:nth-child(3) {
+  animation: dotRun1 2s linear 1s infinite;
+}
+
+.dot:nth-child(4) {
+  animation: dotRun1 2s linear 1.5s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 6: ДВОЙНАЯ РАМКА
+// ═══════════════════════════════════════════════════════
+
+@keyframes doubleBorder {
+  0%, 100% {
+    border-color: #40b259;
+    box-shadow: inset 0 0 0 2px rgba(64, 178, 89, 0.5);
+  }
+  50% {
+    border-color: #52c16a;
+    box-shadow: inset 0 0 0 4px rgba(82, 193, 106, 0.7);
+  }
+}
+
+.variant6 {
+  border: 3px solid #40b259;
+  animation: doubleBorder 1.5s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 7: БЕЙДЖ "ГОВОРИТ"
+// ═══════════════════════════════════════════════════════
+
+.variant7 {
+  border: 2px solid #40b259;
+}
+
+.speakingBadge {
+  position: absolute;
+  top: 8px;
+  left: 8px;
+  background: #40b259;
+  color: white;
+  font-size: 10px;
+  font-weight: 700;
+  padding: 4px 8px;
+  border-radius: 4px;
+  z-index: 10;
+  letter-spacing: 0.5px;
+  animation: badgeBlink 1.5s ease-in-out infinite;
+}
+
+@keyframes badgeBlink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 8: ГРАДИЕНТНАЯ РАМКА
+// ═══════════════════════════════════════════════════════
+
+@keyframes gradientBorder {
+  0% {
+    border-image-source: linear-gradient(45deg, #40b259, #52c16a);
+  }
+  50% {
+    border-image-source: linear-gradient(45deg, #52c16a, #40b259);
+  }
+  100% {
+    border-image-source: linear-gradient(45deg, #40b259, #52c16a);
+  }
+}
+
+.variant8 {
+  border: 3px solid;
+  border-image: linear-gradient(45deg, #40b259, #52c16a, #40b259) 1;
+  animation: gradientRotate 3s linear infinite;
+}
+
+@keyframes gradientRotate {
+  0% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+  50% {
+    filter: hue-rotate(10deg) brightness(1.2);
+  }
+  100% {
+    filter: hue-rotate(0deg) brightness(1);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 9: КРУГОВОЙ ПРОГРЕСС
+// ═══════════════════════════════════════════════════════
+
+.variant9 {
+  border: 2px solid rgba(64, 178, 89, 0.3);
+}
+
+.circleProgress {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  z-index: 10;
+  background: rgba(0, 0, 0, 0.5);
+  border-radius: 50%;
+}
+
+@keyframes circleRotate {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.progressCircle {
+  animation: circleRotate 2s linear infinite;
+  transform-origin: center;
+}
+
+// ═══════════════════════════════════════════════════════
+// НАВИГАЦИЯ
+// ═══════════════════════════════════════════════════════
+
+.navigation {
+  max-width: 1400px;
+  margin: 60px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+
+  a {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      background: rgba(64, 178, 89, 0.2);
+      border-color: rgba(64, 178, 89, 0.4);
+      transform: translateY(-2px);
+    }
+  }
+}

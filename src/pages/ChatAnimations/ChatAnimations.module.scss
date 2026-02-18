@@ -1,0 +1,262 @@
+.page {
+  background: #1a1a1a;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: 40px;
+  overflow-y: auto;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+.title {
+  font-size: 24px;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 14px;
+  color: rgba(255, 255, 255, 0.5);
+  margin-bottom: 32px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: #242424;
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+}
+
+.cardDesc {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.45);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.demoArea {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 80px;
+}
+
+.chatBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  border: none;
+  position: relative;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: 4px;
+  right: 4px;
+  min-width: 16px;
+  height: 16px;
+  background: #e06141;
+  border-radius: 8px;
+  font-size: 10px;
+  font-weight: 700;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 4px;
+}
+
+.triggerBtn {
+  padding: 8px 20px;
+  border-radius: 8px;
+  background: rgba(82, 193, 106, 0.15);
+  color: #52c16a;
+  font-size: 13px;
+  font-weight: 500;
+  border: 1px solid rgba(82, 193, 106, 0.3);
+  cursor: pointer;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(82, 193, 106, 0.25);
+  }
+}
+
+// ═══════════════════════════════════════
+// Variant 1: Pulse (мягкая пульсация)
+// ═══════════════════════════════════════
+@keyframes chatPulse {
+  0% { transform: scale(1); }
+  15% { transform: scale(1.2); }
+  30% { transform: scale(0.95); }
+  45% { transform: scale(1.1); }
+  60% { transform: scale(1); }
+  100% { transform: scale(1); }
+}
+
+.animPulse {
+  animation: chatPulse 0.8s ease-out;
+}
+
+// ═══════════════════════════════════════
+// Variant 2: Bounce (подпрыгивание)
+// ═══════════════════════════════════════
+@keyframes chatBounce {
+  0% { transform: translateY(0); }
+  15% { transform: translateY(-8px); }
+  30% { transform: translateY(0); }
+  45% { transform: translateY(-4px); }
+  60% { transform: translateY(0); }
+  75% { transform: translateY(-2px); }
+  90% { transform: translateY(0); }
+  100% { transform: translateY(0); }
+}
+
+.animBounce {
+  animation: chatBounce 0.8s ease-out;
+}
+
+// ═══════════════════════════════════════
+// Variant 3: Swing (покачивание)
+// ═══════════════════════════════════════
+@keyframes chatSwing {
+  0% { transform: rotate(0deg); }
+  15% { transform: rotate(12deg); }
+  30% { transform: rotate(-10deg); }
+  45% { transform: rotate(8deg); }
+  60% { transform: rotate(-5deg); }
+  75% { transform: rotate(3deg); }
+  90% { transform: rotate(0deg); }
+  100% { transform: rotate(0deg); }
+}
+
+.animSwing {
+  animation: chatSwing 0.7s ease-out;
+  transform-origin: top center;
+}
+
+// ═══════════════════════════════════════
+// Variant 4: Glow (свечение)
+// ═══════════════════════════════════════
+@keyframes chatGlow {
+  0% {
+    box-shadow: 0 0 0 0 rgba(224, 97, 65, 0.6);
+  }
+  30% {
+    box-shadow: 0 0 12px 4px rgba(224, 97, 65, 0.4);
+  }
+  60% {
+    box-shadow: 0 0 20px 8px rgba(224, 97, 65, 0.15);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(224, 97, 65, 0);
+  }
+}
+
+.animGlow {
+  animation: chatGlow 1.2s ease-out;
+}
+
+// ═══════════════════════════════════════
+// Variant 5: Shake (встряска)
+// ═══════════════════════════════════════
+@keyframes chatShake {
+  0% { transform: translateX(0); }
+  10% { transform: translateX(-3px) rotate(-2deg); }
+  20% { transform: translateX(3px) rotate(2deg); }
+  30% { transform: translateX(-3px) rotate(-1deg); }
+  40% { transform: translateX(3px) rotate(1deg); }
+  50% { transform: translateX(-2px); }
+  60% { transform: translateX(2px); }
+  70% { transform: translateX(-1px); }
+  80% { transform: translateX(1px); }
+  90% { transform: translateX(0); }
+  100% { transform: translateX(0); }
+}
+
+.animShake {
+  animation: chatShake 0.6s ease-out;
+}
+
+// ═══════════════════════════════════════
+// Variant 6: Ripple (волна)
+// ═══════════════════════════════════════
+@keyframes chatRipple1 {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(2.2);
+    opacity: 0;
+  }
+}
+
+@keyframes chatRipple2 {
+  0% {
+    transform: scale(1);
+    opacity: 0.4;
+  }
+  100% {
+    transform: scale(2.8);
+    opacity: 0;
+  }
+}
+
+.rippleWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rippleRing {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 2px solid #e06141;
+  pointer-events: none;
+  opacity: 0;
+}
+
+.rippleActive1 {
+  animation: chatRipple1 0.9s ease-out;
+}
+
+.rippleActive2 {
+  animation: chatRipple2 1.2s ease-out 0.15s;
+}

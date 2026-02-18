@@ -1,0 +1,568 @@
+// ═══════════════════════════════════════
+// Layout
+// ═══════════════════════════════════════
+.page {
+  width: 100vw;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 24px;
+  background: #020202;
+  font-family: 'Roboto', sans-serif;
+}
+
+.window {
+  width: 489px;
+  height: 442px;
+  border-radius: 24px;
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #232325;
+  box-shadow: 0 24px 80px rgba(0, 0, 0, 0.6);
+}
+
+// ── Header ──
+.header {
+  display: flex;
+  align-items: center;
+  padding: 12px 16px;
+  background: #020202;
+  position: relative;
+  z-index: 2;
+  flex-shrink: 0;
+  border-radius: 24px 24px 0 0;
+}
+
+.dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+
+  &.red {
+    background: #ff5f57;
+  }
+
+  &.yellow {
+    background: #febc2e;
+  }
+
+  &.green {
+    background: #28c840;
+  }
+}
+
+.logoWrapper {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  letter-spacing: -0.2px;
+}
+
+// ── Content ──
+.content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  position: relative;
+  z-index: 2;
+  padding: 24px 16px;
+}
+
+// ── Profile ──
+.profileSection {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.avatarWrapper {
+  width: 154px;
+  height: 154px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15), rgba(255, 255, 255, 0.05));
+}
+
+// ── Avatar Glow — Фрисби (green) ──
+.glow1 {
+  box-shadow:
+    0 0 15px rgba(64, 178, 89, 0.4),
+    0 0 40px rgba(64, 178, 89, 0.2),
+    0 0 80px rgba(64, 178, 89, 0.08);
+  animation: avatarGlow1 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow1 {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(64, 178, 89, 0.4),
+      0 0 40px rgba(64, 178, 89, 0.2),
+      0 0 80px rgba(64, 178, 89, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(64, 178, 89, 0.55),
+      0 0 55px rgba(64, 178, 89, 0.28),
+      0 0 100px rgba(64, 178, 89, 0.12);
+  }
+}
+
+// ── Avatar Glow — К-чат (red #E21418) ──
+.glow2 {
+  box-shadow:
+    0 0 15px rgba(226, 20, 24, 0.4),
+    0 0 40px rgba(226, 20, 24, 0.2),
+    0 0 80px rgba(226, 20, 24, 0.08);
+  animation: avatarGlow2 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow2 {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(226, 20, 24, 0.4),
+      0 0 40px rgba(226, 20, 24, 0.2),
+      0 0 80px rgba(226, 20, 24, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(226, 20, 24, 0.55),
+      0 0 55px rgba(226, 20, 24, 0.28),
+      0 0 100px rgba(226, 20, 24, 0.12);
+  }
+}
+
+// ── Avatar Glow — ТДМ (blue #1482E2) ──
+.glow3 {
+  box-shadow:
+    0 0 15px rgba(20, 130, 226, 0.4),
+    0 0 40px rgba(20, 130, 226, 0.2),
+    0 0 80px rgba(20, 130, 226, 0.08);
+  animation: avatarGlow3 3s ease-in-out infinite;
+}
+
+@keyframes avatarGlow3 {
+  0%, 100% {
+    box-shadow:
+      0 0 15px rgba(20, 130, 226, 0.4),
+      0 0 40px rgba(20, 130, 226, 0.2),
+      0 0 80px rgba(20, 130, 226, 0.08);
+  }
+  50% {
+    box-shadow:
+      0 0 20px rgba(20, 130, 226, 0.55),
+      0 0 55px rgba(20, 130, 226, 0.28),
+      0 0 100px rgba(20, 130, 226, 0.12);
+  }
+}
+
+.avatar {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.profileInfo {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding-top: 8px;
+}
+
+.profileName {
+  font-size: 24px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.9);
+  line-height: 28px;
+  text-align: center;
+}
+
+.callStatus {
+  font-size: 14px;
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.5);
+  line-height: 16px;
+}
+
+// ── Call Actions ──
+.callActions {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+  margin-top: 16px;
+}
+
+.actionBtn {
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.declineBtn {
+  composes: actionBtn;
+  width: 60px;
+  height: 60px;
+  background: #e06141;
+}
+
+.acceptBtn {
+  composes: actionBtn;
+  width: 50px;
+  height: 50px;
+  background: #40b259;
+}
+
+// ── Switcher ──
+.switcher {
+  display: flex;
+  gap: 8px;
+}
+
+.switchBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 12px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.5);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'Roboto', sans-serif;
+  cursor: pointer;
+  transition: all 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.7);
+  }
+}
+
+.switchBtnActive {
+  border-color: rgba(255, 255, 255, 0.25);
+  background: rgba(255, 255, 255, 0.1);
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.switchDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+// ═══════════════════════════════════════
+// Background
+// ═══════════════════════════════════════
+.bgLayer {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 1;
+  overflow: hidden;
+  border-radius: 0 0 24px 24px;
+
+  // Виньетка
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 70% 60% at 50% 45%, transparent 0%, rgba(0, 0, 0, 0.4) 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  // Grain
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-radial-gradient(circle, rgba(255, 255, 255, 0.03) 0 1px, transparent 1px 2px);
+    mix-blend-mode: overlay;
+    pointer-events: none;
+    opacity: 0.25;
+    animation: grain 0.3s steps(2) infinite;
+    z-index: 4;
+  }
+}
+
+@keyframes grain {
+  to { transform: translate(2px, -2px); }
+}
+
+.bgBlob1,
+.bgBlob2,
+.bgBlob3,
+.bgBlob4,
+.bgBlob5,
+.bgBlob6 {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform, opacity;
+}
+
+// ═══════════════════════════════════════
+// v1 — Фрисби (зелёный)
+// ═══════════════════════════════════════
+.v1 {
+  .bgBlob1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(25, 240, 70, 0.85) 0%, rgba(0, 200, 120, 0.3) 40%, transparent 65%);
+    filter: blur(38px);
+    top: -15%; left: -15%;
+    animation: path1 7s ease-in-out infinite, morph1 12s ease-in-out infinite;
+  }
+
+  .bgBlob2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(0, 210, 170, 0.75) 0%, rgba(25, 240, 70, 0.25) 40%, transparent 65%);
+    filter: blur(38px);
+    bottom: -15%; right: -15%;
+    animation: path2 7s ease-in-out infinite, morph2 14s ease-in-out infinite;
+  }
+
+  .bgBlob3 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(80, 230, 60, 0.7) 0%, rgba(160, 240, 50, 0.2) 40%, transparent 65%);
+    filter: blur(32px);
+    top: -15%; right: -15%;
+    animation: path3 9s ease-in-out infinite, morph3 16s ease-in-out infinite;
+  }
+
+  .bgBlob4 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(0, 180, 160, 0.6) 0%, rgba(40, 220, 100, 0.3) 35%, transparent 65%);
+    filter: blur(32px);
+    bottom: -15%; left: -15%;
+    animation: path4 9s ease-in-out infinite 0.5s, morph4 13s ease-in-out infinite;
+  }
+
+  .bgBlob5 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(0, 255, 180, 0.65) 0%, transparent 55%);
+    filter: blur(25px);
+    top: 25%; left: 15%;
+    animation: path5 5s ease-in-out infinite, morph1 10s ease-in-out infinite;
+  }
+
+  .bgBlob6 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(20, 160, 80, 0.25) 0%, rgba(10, 120, 60, 0.08) 40%, transparent 55%);
+    filter: blur(55px);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 8s ease-in-out infinite;
+  }
+}
+
+// ═══════════════════════════════════════
+// v2 — К-чат (красный #E21418)
+// ═══════════════════════════════════════
+.v2 {
+  .bgBlob1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(226, 20, 24, 0.85) 0%, rgba(200, 50, 30, 0.3) 40%, transparent 65%);
+    filter: blur(38px);
+    top: -15%; left: -15%;
+    animation: path1 7s ease-in-out infinite, morph1 12s ease-in-out infinite;
+  }
+
+  .bgBlob2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(255, 60, 40, 0.75) 0%, rgba(226, 20, 24, 0.25) 40%, transparent 65%);
+    filter: blur(38px);
+    bottom: -15%; right: -15%;
+    animation: path2 7s ease-in-out infinite, morph2 14s ease-in-out infinite;
+  }
+
+  .bgBlob3 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(255, 100, 50, 0.7) 0%, rgba(240, 60, 30, 0.2) 40%, transparent 65%);
+    filter: blur(32px);
+    top: -15%; right: -15%;
+    animation: path3 9s ease-in-out infinite, morph3 16s ease-in-out infinite;
+  }
+
+  .bgBlob4 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(180, 10, 30, 0.6) 0%, rgba(226, 20, 24, 0.3) 35%, transparent 65%);
+    filter: blur(32px);
+    bottom: -15%; left: -15%;
+    animation: path4 9s ease-in-out infinite 0.5s, morph4 13s ease-in-out infinite;
+  }
+
+  .bgBlob5 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(255, 80, 60, 0.65) 0%, transparent 55%);
+    filter: blur(25px);
+    top: 25%; left: 15%;
+    animation: path5 5s ease-in-out infinite, morph1 10s ease-in-out infinite;
+  }
+
+  .bgBlob6 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(160, 15, 20, 0.25) 0%, rgba(120, 10, 15, 0.08) 40%, transparent 55%);
+    filter: blur(55px);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 8s ease-in-out infinite;
+  }
+}
+
+// ═══════════════════════════════════════
+// v3 — ТДМ (синий #1482E2)
+// ═══════════════════════════════════════
+.v3 {
+  .bgBlob1 {
+    width: 400px; height: 400px;
+    background: radial-gradient(circle, rgba(20, 130, 226, 0.85) 0%, rgba(30, 100, 200, 0.3) 40%, transparent 65%);
+    filter: blur(38px);
+    top: -15%; left: -15%;
+    animation: path1 7s ease-in-out infinite, morph1 12s ease-in-out infinite;
+  }
+
+  .bgBlob2 {
+    width: 380px; height: 380px;
+    background: radial-gradient(circle, rgba(40, 160, 255, 0.75) 0%, rgba(20, 130, 226, 0.25) 40%, transparent 65%);
+    filter: blur(38px);
+    bottom: -15%; right: -15%;
+    animation: path2 7s ease-in-out infinite, morph2 14s ease-in-out infinite;
+  }
+
+  .bgBlob3 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(60, 170, 255, 0.7) 0%, rgba(20, 130, 226, 0.2) 40%, transparent 65%);
+    filter: blur(32px);
+    top: -15%; right: -15%;
+    animation: path3 9s ease-in-out infinite, morph3 16s ease-in-out infinite;
+  }
+
+  .bgBlob4 {
+    width: 340px; height: 340px;
+    background: radial-gradient(circle, rgba(10, 80, 180, 0.6) 0%, rgba(20, 130, 226, 0.3) 35%, transparent 65%);
+    filter: blur(32px);
+    bottom: -15%; left: -15%;
+    animation: path4 9s ease-in-out infinite 0.5s, morph4 13s ease-in-out infinite;
+  }
+
+  .bgBlob5 {
+    width: 300px; height: 300px;
+    background: radial-gradient(circle, rgba(80, 180, 255, 0.65) 0%, transparent 55%);
+    filter: blur(25px);
+    top: 25%; left: 15%;
+    animation: path5 5s ease-in-out infinite, morph1 10s ease-in-out infinite;
+  }
+
+  .bgBlob6 {
+    width: 500px; height: 500px;
+    background: radial-gradient(circle, rgba(15, 90, 160, 0.25) 0%, rgba(10, 60, 120, 0.08) 40%, transparent 55%);
+    filter: blur(55px);
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    animation: breathe 8s ease-in-out infinite;
+  }
+}
+
+// ═══════════════════════════════════════
+// Keyframes — траектории
+// ═══════════════════════════════════════
+
+@keyframes path1 {
+  0%, 100% { transform: translate(0, 0) rotate(-5deg) scale(1); }
+  25% { transform: translate(130px, 80px) rotate(2deg) scale(1.05); }
+  50% { transform: translate(180px, 180px) rotate(8deg) scale(0.92); }
+  75% { transform: translate(60px, 120px) rotate(-2deg) scale(1.08); }
+}
+
+@keyframes path2 {
+  0%, 100% { transform: translate(0, 0) rotate(5deg) scale(1); }
+  25% { transform: translate(-100px, -100px) rotate(-3deg) scale(1.06); }
+  50% { transform: translate(-170px, -170px) rotate(-8deg) scale(0.9); }
+  75% { transform: translate(-80px, -60px) rotate(2deg) scale(1.04); }
+}
+
+@keyframes path3 {
+  0%, 100% { transform: translate(0, 0) rotate(4deg) scale(1); }
+  20% { transform: translate(-60px, 80px) rotate(-2deg) scale(1.1); }
+  40% { transform: translate(-140px, 170px) rotate(-6deg) scale(0.88); }
+  60% { transform: translate(-100px, 130px) rotate(0deg) scale(1.05); }
+  80% { transform: translate(-30px, 50px) rotate(3deg) scale(0.95); }
+}
+
+@keyframes path4 {
+  0%, 100% { transform: translate(0, 0) rotate(-4deg) scale(1); }
+  20% { transform: translate(70px, -90px) rotate(2deg) scale(1.08); }
+  40% { transform: translate(160px, -160px) rotate(6deg) scale(0.9); }
+  60% { transform: translate(110px, -110px) rotate(0deg) scale(1.06); }
+  80% { transform: translate(30px, -40px) rotate(-3deg) scale(0.96); }
+}
+
+@keyframes path5 {
+  0%, 100% { transform: translate(0, 0) scale(1); opacity: 0.7; }
+  20% { transform: translate(80px, -30px) scale(1.15); opacity: 1; }
+  40% { transform: translate(40px, 60px) scale(0.85); opacity: 0.6; }
+  60% { transform: translate(120px, 40px) scale(1.1); opacity: 0.9; }
+  80% { transform: translate(50px, -20px) scale(0.9); opacity: 0.75; }
+}
+
+@keyframes breathe {
+  0%, 100% { transform: translate(-50%, -50%) scale(0.85); opacity: 0.5; }
+  50% { transform: translate(-50%, -50%) scale(1.15); opacity: 0.8; }
+}
+
+// ═══════════════════════════════════════
+// Keyframes — морфинг
+// ═══════════════════════════════════════
+@keyframes morph1 {
+  0%, 100% { border-radius: 50%; }
+  15% { border-radius: 42% 58% 68% 32% / 45% 55% 45% 55%; }
+  35% { border-radius: 60% 40% 35% 65% / 55% 38% 62% 45%; }
+  55% { border-radius: 35% 65% 55% 45% / 62% 45% 55% 38%; }
+  75% { border-radius: 55% 45% 40% 60% / 40% 60% 42% 58%; }
+}
+@keyframes morph2 {
+  0%, 100% { border-radius: 50%; }
+  25% { border-radius: 62% 38% 42% 58% / 48% 52% 55% 45%; }
+  50% { border-radius: 38% 62% 58% 42% / 55% 45% 42% 58%; }
+  75% { border-radius: 52% 48% 35% 65% / 42% 58% 48% 52%; }
+}
+@keyframes morph3 {
+  0%, 100% { border-radius: 50%; }
+  20% { border-radius: 45% 55% 60% 40% / 58% 42% 55% 45%; }
+  40% { border-radius: 58% 42% 40% 60% / 40% 60% 42% 58%; }
+  60% { border-radius: 40% 60% 50% 50% / 55% 45% 55% 45%; }
+  80% { border-radius: 55% 45% 58% 42% / 42% 58% 40% 60%; }
+}
+@keyframes morph4 {
+  0%, 100% { border-radius: 50%; }
+  33% { border-radius: 58% 42% 55% 45% / 45% 55% 42% 58%; }
+  66% { border-radius: 42% 58% 45% 55% / 55% 45% 58% 42%; }
+}

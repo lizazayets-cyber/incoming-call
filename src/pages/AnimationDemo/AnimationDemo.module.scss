@@ -1,0 +1,210 @@
+.page {
+  background: var(--bg-primary);
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.iconGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(64, 178, 89, 0.3);
+    transform: translateY(-4px);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+
+.iconWrapper {
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 50%;
+}
+
+.icon {
+  color: #40b259;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.divider {
+  height: 1px;
+  background: rgba(255, 255, 255, 0.1);
+  margin: 60px auto;
+  max-width: 1400px;
+}
+
+// ═══════════════════════════════════════════════════════
+// АНИМАЦИИ
+// ═══════════════════════════════════════════════════════
+
+// Вариант 1: Пульсация
+@keyframes micPulse {
+  0%, 100% {
+    transform: scale(1);
+    filter: brightness(1);
+  }
+  50% {
+    transform: scale(1.2);
+    filter: brightness(1.3);
+  }
+}
+
+.anim1 {
+  animation: micPulse 0.6s ease-in-out infinite;
+}
+
+// Вариант 2: Волны
+@keyframes micWaves {
+  0% {
+    box-shadow: 0 0 0 0 rgba(64, 178, 89, 0.7),
+                0 0 0 0 rgba(64, 178, 89, 0.7);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(64, 178, 89, 0.3),
+                0 0 0 20px rgba(64, 178, 89, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 20px rgba(64, 178, 89, 0),
+                0 0 0 30px rgba(64, 178, 89, 0);
+  }
+}
+
+.anim2 {
+  animation: micWaves 1.5s ease-out infinite;
+  border-radius: 50%;
+}
+
+// Вариант 3: Дрожание
+@keyframes micShake {
+  0%, 100% { transform: translateX(0) translateY(0); }
+  10% { transform: translateX(-2px) translateY(-1px); }
+  20% { transform: translateX(2px) translateY(1px); }
+  30% { transform: translateX(-2px) translateY(1px); }
+  40% { transform: translateX(2px) translateY(-1px); }
+  50% { transform: translateX(-2px) translateY(-1px); }
+  60% { transform: translateX(2px) translateY(1px); }
+  70% { transform: translateX(-2px) translateY(1px); }
+  80% { transform: translateX(2px) translateY(-1px); }
+  90% { transform: translateX(-1px) translateY(0); }
+}
+
+.anim3 {
+  animation: micShake 0.15s ease-in-out infinite;
+}
+
+// Вариант 4: Свечение
+@keyframes micGlow {
+  0%, 100% {
+    filter: drop-shadow(0 0 3px rgba(64, 178, 89, 0.5));
+  }
+  50% {
+    filter: drop-shadow(0 0 12px rgba(64, 178, 89, 0.9)) drop-shadow(0 0 20px rgba(64, 178, 89, 0.5));
+  }
+}
+
+.anim4 {
+  animation: micGlow 1s ease-in-out infinite;
+}
+
+// Вариант 5: Вращение
+@keyframes micRotate {
+  0% { transform: rotate(0deg) scale(1); }
+  25% { transform: rotate(-8deg) scale(1.05); }
+  50% { transform: rotate(0deg) scale(1.1); }
+  75% { transform: rotate(8deg) scale(1.05); }
+  100% { transform: rotate(0deg) scale(1); }
+}
+
+.anim5 {
+  animation: micRotate 0.8s ease-in-out infinite;
+}
+
+// Вариант 6: Растяжение
+@keyframes micBounce {
+  0%, 100% { transform: scaleY(1); }
+  50% { transform: scaleY(1.2); }
+}
+
+.anim6 {
+  animation: micBounce 0.4s ease-in-out infinite;
+}
+
+// Вариант 7: Пульсация + Свечение
+.anim7 {
+  animation: micPulse 0.6s ease-in-out infinite, micGlow 1s ease-in-out infinite;
+}
+
+// Вариант 8: Дрожание + Свечение
+.anim8 {
+  animation: micShake 0.15s ease-in-out infinite, micGlow 1s ease-in-out infinite;
+}

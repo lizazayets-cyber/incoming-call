@@ -1,0 +1,619 @@
+.page {
+  background: var(--bg-primary);
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+.card {
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 32px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: all 0.3s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(64, 178, 89, 0.3);
+    transform: translateY(-4px);
+  }
+
+  h3 {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-top: 20px;
+    margin-bottom: 8px;
+    text-align: center;
+  }
+
+  p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    text-align: center;
+    line-height: 1.5;
+  }
+}
+
+.iconWrapper {
+  width: 120px;
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.icon {
+  color: #40b259;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 2;
+  position: relative;
+}
+
+// ═══════════════════════════════════════════════════════
+// 1. GOOGLE MEET СТИЛЬ
+// ═══════════════════════════════════════════════════════
+
+.googleMeet {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.googleMeetBars {
+  position: absolute;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+  height: 20px;
+}
+
+.gmBar {
+  width: 3px;
+  background: linear-gradient(to top, #40b259, #52c16a);
+  border-radius: 2px;
+  transition: height 0.15s ease-out;
+  min-height: 3px;
+}
+
+// ═══════════════════════════════════════════════════════
+// 2. КРУГОВОЙ ПРОГРЕСС
+// ═══════════════════════════════════════════════════════
+
+.circularProgress {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.progressRing {
+  position: absolute;
+  top: 0;
+  left: 0;
+}
+
+@keyframes progressRotate {
+  0% { stroke-dashoffset: 226; }
+  50% { stroke-dashoffset: 50; }
+  100% { stroke-dashoffset: 226; }
+}
+
+.progressRingCircle {
+  stroke-dasharray: 226;
+  stroke-dashoffset: 226;
+  transform-origin: 50% 50%;
+  animation: progressRotate 2s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 3. ПУЛЬСИРУЮЩИЕ ТОЧКИ
+// ═══════════════════════════════════════════════════════
+
+.dotsContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dot {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  background: #40b259;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes dotPulse {
+  0%, 100% { opacity: 0; transform: scale(1); }
+  50% { opacity: 1; transform: scale(1.5); }
+}
+
+.dot1 {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: dotPulse 1.2s ease-in-out infinite;
+}
+
+.dot2 {
+  top: 50%;
+  right: 0;
+  transform: translateY(-50%);
+  animation: dotPulse 1.2s ease-in-out 0.3s infinite;
+}
+
+.dot3 {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  animation: dotPulse 1.2s ease-in-out 0.6s infinite;
+}
+
+.dot4 {
+  top: 50%;
+  left: 0;
+  transform: translateY(-50%);
+  animation: dotPulse 1.2s ease-in-out 0.9s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 4. ЗВУКОВЫЕ ВОЛНЫ
+// ═══════════════════════════════════════════════════════
+
+.waveContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.waves {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 30px;
+  display: flex;
+  gap: 2px;
+  overflow: hidden;
+}
+
+.wave {
+  flex: 1;
+  background: #40b259;
+  opacity: 0.6;
+  border-radius: 2px 2px 0 0;
+}
+
+@keyframes waveRise {
+  0%, 100% { height: 0%; }
+  50% { height: 100%; }
+}
+
+.wave1 {
+  animation: waveRise 1s ease-in-out infinite;
+}
+
+.wave2 {
+  animation: waveRise 1s ease-in-out 0.2s infinite;
+}
+
+.wave3 {
+  animation: waveRise 1s ease-in-out 0.4s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 5. ДЫХАНИЕ (BREATHING)
+// ═══════════════════════════════════════════════════════
+
+.breathingContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes breathe {
+  0%, 100% {
+    transform: scale(1);
+    opacity: 0.3;
+  }
+  50% {
+    transform: scale(1.4);
+    opacity: 0.1;
+  }
+}
+
+.breathingCircle {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  background: #40b259;
+  border-radius: 50%;
+  animation: breathe 2s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 6. РАДАР
+// ═══════════════════════════════════════════════════════
+
+.radarContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.radarCircle {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 2px solid rgba(64, 178, 89, 0.3);
+  border-radius: 50%;
+}
+
+@keyframes radarScan {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+.radarLine {
+  position: absolute;
+  width: 35px;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #40b259);
+  transform-origin: 0% 50%;
+  animation: radarScan 2s linear infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 7. ЧАСТИЦЫ
+// ═══════════════════════════════════════════════════════
+
+.particlesContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.particle {
+  position: absolute;
+  width: 4px;
+  height: 4px;
+  background: #40b259;
+  border-radius: 50%;
+  opacity: 0;
+}
+
+@keyframes particleFloat {
+  0% {
+    opacity: 1;
+    transform: translate(0, 0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(var(--tx), var(--ty)) scale(0.3);
+  }
+}
+
+.p1 {
+  --tx: 30px;
+  --ty: -30px;
+  animation: particleFloat 1.5s ease-out infinite;
+}
+
+.p2 {
+  --tx: -30px;
+  --ty: -30px;
+  animation: particleFloat 1.5s ease-out 0.25s infinite;
+}
+
+.p3 {
+  --tx: 30px;
+  --ty: 30px;
+  animation: particleFloat 1.5s ease-out 0.5s infinite;
+}
+
+.p4 {
+  --tx: -30px;
+  --ty: 30px;
+  animation: particleFloat 1.5s ease-out 0.75s infinite;
+}
+
+.p5 {
+  --tx: 0px;
+  --ty: -35px;
+  animation: particleFloat 1.5s ease-out 1s infinite;
+}
+
+.p6 {
+  --tx: 0px;
+  --ty: 35px;
+  animation: particleFloat 1.5s ease-out 1.25s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 8. ЭНЕРГЕТИЧЕСКОЕ ПОЛЕ
+// ═══════════════════════════════════════════════════════
+
+.energyContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@keyframes energyRotate1 {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.6; }
+  100% { transform: rotate(360deg) scale(1.1); opacity: 0.3; }
+}
+
+@keyframes energyRotate2 {
+  0% { transform: rotate(0deg) scale(1); opacity: 0.4; }
+  100% { transform: rotate(-360deg) scale(1.1); opacity: 0.2; }
+}
+
+.energyRing1 {
+  position: absolute;
+  width: 50px;
+  height: 50px;
+  border: 2px solid #40b259;
+  border-radius: 50%;
+  border-top-color: transparent;
+  animation: energyRotate1 2s linear infinite;
+}
+
+.energyRing2 {
+  position: absolute;
+  width: 60px;
+  height: 60px;
+  border: 2px solid #52c16a;
+  border-radius: 50%;
+  border-right-color: transparent;
+  animation: energyRotate2 3s linear infinite;
+}
+
+.energyRing3 {
+  position: absolute;
+  width: 70px;
+  height: 70px;
+  border: 2px solid #40b259;
+  border-radius: 50%;
+  border-bottom-color: transparent;
+  animation: energyRotate1 4s linear infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 9. УГЛОВЫЕ ИНДИКАТОРЫ
+// ═══════════════════════════════════════════════════════
+
+.rectIndicators {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rect {
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  background: #40b259;
+  border-radius: 2px;
+  opacity: 0.3;
+}
+
+@keyframes rectBlink {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 1; }
+}
+
+.rect:nth-child(1) {
+  top: 0;
+  left: 0;
+  animation: rectBlink 1.2s ease-in-out infinite;
+}
+
+.rect:nth-child(2) {
+  top: 0;
+  right: 0;
+  animation: rectBlink 1.2s ease-in-out 0.3s infinite;
+}
+
+.rect:nth-child(3) {
+  bottom: 0;
+  right: 0;
+  animation: rectBlink 1.2s ease-in-out 0.6s infinite;
+}
+
+.rect:nth-child(4) {
+  bottom: 0;
+  left: 0;
+  animation: rectBlink 1.2s ease-in-out 0.9s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 10. ЦВЕТОВОЙ ПУЛЬС
+// ═══════════════════════════════════════════════════════
+
+@keyframes colorPulseAnim {
+  0% {
+    filter: drop-shadow(0 0 5px #40b259);
+    color: #40b259;
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 10px #52c16a);
+    color: #52c16a;
+    transform: scale(1.1);
+  }
+  50% {
+    filter: drop-shadow(0 0 15px #f0c040);
+    color: #f0c040;
+    transform: scale(1.15);
+  }
+  75% {
+    filter: drop-shadow(0 0 10px #e88537);
+    color: #e88537;
+    transform: scale(1.1);
+  }
+  100% {
+    filter: drop-shadow(0 0 5px #40b259);
+    color: #40b259;
+    transform: scale(1);
+  }
+}
+
+.colorPulse .icon {
+  animation: colorPulseAnim 3s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 11. ЗВУКОВАЯ ДОРОЖКА
+// ═══════════════════════════════════════════════════════
+
+.soundtrackContainer {
+  position: relative;
+  width: 80px;
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.soundtrack {
+  position: absolute;
+  width: 100%;
+  height: 30px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  justify-content: center;
+}
+
+@keyframes soundLineMove {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  50% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
+.soundLine {
+  height: 2px;
+  background: #40b259;
+  border-radius: 1px;
+  transform-origin: center;
+}
+
+.soundLine:nth-child(1) {
+  animation: soundLineMove 1.5s ease-in-out infinite;
+}
+
+.soundLine:nth-child(2) {
+  animation: soundLineMove 1.5s ease-in-out 0.3s infinite;
+}
+
+.soundLine:nth-child(3) {
+  animation: soundLineMove 1.5s ease-in-out 0.6s infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// 12. ПРОСТОЙ ИНДИКАТОР
+// ═══════════════════════════════════════════════════════
+
+.simpleIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.simpleBar {
+  width: 60px;
+  height: 4px;
+  background: rgba(64, 178, 89, 0.2);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+@keyframes simpleBarFill {
+  0% { width: 0%; }
+  50% { width: 100%; }
+  100% { width: 0%; }
+}
+
+.simpleBarFill {
+  height: 100%;
+  background: #40b259;
+  animation: simpleBarFill 2s ease-in-out infinite;
+}

@@ -1,0 +1,428 @@
+.page {
+  background: var(--bg-primary);
+  width: 100%;
+  min-height: 100vh;
+  padding: 40px 20px;
+  overflow-y: auto;
+}
+
+.header {
+  text-align: center;
+  margin-bottom: 40px;
+
+  h1 {
+    font-size: 32px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+
+  p {
+    font-size: 16px;
+    color: var(--text-secondary);
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// КАРТОЧКИ ДЕМО
+// ═══════════════════════════════════════════════════════
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 24px;
+  max-width: 1400px;
+  margin: 0 auto 60px;
+}
+
+.demoCard {
+  background: rgba(255, 255, 255, 0.04);
+  border: 2px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 24px;
+  transition: all 0.3s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(64, 178, 89, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
+  }
+
+  h3 {
+    font-size: 20px;
+    font-weight: 600;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+  }
+}
+
+.description {
+  font-size: 14px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.controlsPreview {
+  display: flex;
+  justify-content: center;
+  padding: 24px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 12px;
+  margin-bottom: 20px;
+}
+
+.pros {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.proItem {
+  font-size: 13px;
+  color: rgba(255, 255, 255, 0.8);
+  padding: 6px 0;
+}
+
+// ═══════════════════════════════════════════════════════
+// КНОПКА УПРАВЛЕНИЯ (КАК В РЕАЛЬНОМ ИНТЕРФЕЙСЕ)
+// ═══════════════════════════════════════════════════════
+
+.controlBtn {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 60px;
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+  cursor: pointer;
+  border: none;
+  transition: background 0.15s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.15);
+  }
+
+  &.active {
+    background: rgba(64, 178, 89, 0.2);
+  }
+
+  svg {
+    width: 24px;
+    height: 24px;
+    flex-shrink: 0;
+  }
+}
+
+.controlBtnIcon {
+  composes: controlBtn;
+  padding: 8px 16px;
+}
+
+.separator {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 8px;
+}
+
+.chevron {
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+
+  svg {
+    width: 10px;
+    height: 6px;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 1: GOOGLE MEET СТИЛЬ
+// ═══════════════════════════════════════════════════════
+
+.googleMeetWrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.googleMeetBars {
+  position: absolute;
+  bottom: -2px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 2px;
+  height: 12px;
+}
+
+@keyframes gmBarAnim {
+  0%, 100% {
+    height: 2px;
+    opacity: 0.4;
+  }
+  50% {
+    height: var(--peak-height);
+    opacity: 1;
+  }
+}
+
+.gmBar {
+  width: 2px;
+  background: linear-gradient(to top, #40b259, #52c16a);
+  border-radius: 1px;
+  animation: gmBarAnim 0.8s ease-in-out infinite;
+
+  &:nth-child(1) {
+    --peak-height: 6px;
+    animation-delay: 0s;
+  }
+  &:nth-child(2) {
+    --peak-height: 10px;
+    animation-delay: 0.1s;
+  }
+  &:nth-child(3) {
+    --peak-height: 12px;
+    animation-delay: 0.2s;
+  }
+  &:nth-child(4) {
+    --peak-height: 10px;
+    animation-delay: 0.3s;
+  }
+  &:nth-child(5) {
+    --peak-height: 6px;
+    animation-delay: 0.4s;
+  }
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 10: ЦВЕТОВОЙ ПУЛЬС
+// ═══════════════════════════════════════════════════════
+
+@keyframes colorPulseAnimation {
+  0% {
+    filter: drop-shadow(0 0 3px #40b259);
+    color: #40b259;
+    transform: scale(1);
+  }
+  25% {
+    filter: drop-shadow(0 0 6px #52c16a);
+    color: #52c16a;
+    transform: scale(1.05);
+  }
+  50% {
+    filter: drop-shadow(0 0 9px #f0c040);
+    color: #f0c040;
+    transform: scale(1.1);
+  }
+  75% {
+    filter: drop-shadow(0 0 6px #e88537);
+    color: #e88537;
+    transform: scale(1.05);
+  }
+  100% {
+    filter: drop-shadow(0 0 3px #40b259);
+    color: #40b259;
+    transform: scale(1);
+  }
+}
+
+.colorPulseIcon {
+  animation: colorPulseAnimation 2s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 12: ПРОСТОЙ ИНДИКАТОР
+// ═══════════════════════════════════════════════════════
+
+.simpleWrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.simpleIndicatorBar {
+  width: 24px;
+  height: 2px;
+  background: rgba(64, 178, 89, 0.2);
+  border-radius: 1px;
+  overflow: hidden;
+}
+
+@keyframes simpleFillAnim {
+  0% { width: 10%; }
+  50% { width: 100%; }
+  100% { width: 10%; }
+}
+
+.simpleIndicatorFill {
+  height: 100%;
+  background: #40b259;
+  animation: simpleFillAnim 1.5s ease-in-out infinite;
+}
+
+// ═══════════════════════════════════════════════════════
+// ВАРИАНТ 13: ЗАПОЛНЕНИЕ (НОВЫЙ)
+// ═══════════════════════════════════════════════════════
+
+.fillWrapper {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+
+  :global(.mic-fill-icon) {
+    color: white;
+    overflow: visible;
+  }
+}
+
+// Анимация заполнения снизу вверх
+@keyframes fillAnimation {
+  0% {
+    transform: translateY(24px);
+  }
+  50% {
+    transform: translateY(0px);
+  }
+  100% {
+    transform: translateY(24px);
+  }
+}
+
+:global(.mic-fill-icon .fill-rect) {
+  animation: fillAnimation 2.5s ease-in-out infinite;
+  transform-origin: center;
+}
+
+// ═══════════════════════════════════════════════════════
+// ПОЛНЫЙ ИНТЕРФЕЙС
+// ═══════════════════════════════════════════════════════
+
+.fullPreviewSection {
+  max-width: 1400px;
+  margin: 60px auto 40px;
+  padding: 40px 20px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.05);
+
+  h2 {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    text-align: center;
+    margin-bottom: 8px;
+  }
+
+  > p {
+    font-size: 16px;
+    color: var(--text-secondary);
+    text-align: center;
+    margin-bottom: 40px;
+  }
+}
+
+.fullInterface {
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+  padding: 16px;
+  margin-bottom: 24px;
+  position: relative;
+  border: 2px solid rgba(255, 255, 255, 0.06);
+  transition: all 0.3s;
+
+  &:hover {
+    border-color: rgba(64, 178, 89, 0.3);
+    transform: scale(1.01);
+  }
+}
+
+.interfaceLabel {
+  position: absolute;
+  top: -12px;
+  left: 20px;
+  background: var(--bg-primary);
+  padding: 4px 12px;
+  border-radius: 12px;
+  font-size: 12px;
+  font-weight: 600;
+  color: #40b259;
+  border: 1px solid rgba(64, 178, 89, 0.3);
+}
+
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.02);
+  border-radius: 12px;
+}
+
+.logo {
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--text-primary);
+  white-space: nowrap;
+  letter-spacing: -0.2px;
+}
+
+.centerControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.rightControls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.participantCount {
+  font-size: 14px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 8px 16px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 60px;
+}
+
+// ═══════════════════════════════════════════════════════
+// НАВИГАЦИЯ
+// ═══════════════════════════════════════════════════════
+
+.navigation {
+  max-width: 1400px;
+  margin: 60px auto 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+
+  a {
+    padding: 12px 24px;
+    background: rgba(255, 255, 255, 0.08);
+    color: var(--text-primary);
+    text-decoration: none;
+    border-radius: 12px;
+    font-weight: 500;
+    transition: all 0.3s;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    &:hover {
+      background: rgba(64, 178, 89, 0.2);
+      border-color: rgba(64, 178, 89, 0.4);
+      transform: translateY(-2px);
+    }
+  }
+}
